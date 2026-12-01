@@ -7,7 +7,7 @@
   :root { --ink:#23201d; --soft:#6b645c; --line:#e5dfd7; --bg:#fbfaf7; --accent:#2c4f7a; --warn:#8a5a00; --chip:#e8eff4; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Times New Roman",serif; line-height:1.9; }
+    font-family:var(--font); line-height:1.9; }
   main { max-width:1000px; margin:0 auto; padding:40px 24px 80px; }
   h1 { font-size:2.1rem; margin:0 0 4px; font-weight:700; }
   .sub { color:var(--soft); margin:0 0 28px; font-size:1.02rem; }
@@ -47,6 +47,7 @@
 </style>
 <main>
   <h1>أعداد</h1>
+<div style="text-align:center;font-size:.9rem;margin:.3rem 0"><label for="fontpick">الخط</label> <select id="fontpick"></select></div>
   <p class="sub">مولّد تدريبات العدد والمعدود بالقواعد: الواحد والاثنان، المخالفة من ٣ إلى ١٠، المطابقة في ١١ و١٢، ١٣–١٩، العقود والمركب، والمائة والألف. اختر الأسر والنوع والمستوى، واحصل على ورقة عمل بمفتاح إجابة، لكل إجابة قاعدتها. يعمل في الصفحة نفسها بلا خادم.</p>
 
   <div class="panel noprint">
@@ -92,6 +93,7 @@
 
   <p class="meta">يعمل دون اتصال بعد فتح الصفحة. المعاملات: <span dir="ltr">?type=&count=&level=&seed=&rules=&key=1&auto=1</span></p>
 </main>
+<script src="../fonts/picker.js"></script>
 <script src="../dist/adad.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -158,4 +160,4 @@ if (q.get('rules')) {
 }
 if (q.get('key') === '1') state.showKey = true;
 if (q.get('auto') === '1') build();
-      </script>
+</script>
