@@ -1,0 +1,10 @@
+{
+  "name": "adad",
+  "version": "0.2.0",
+  "description": "أعداد — مولّد تدريبات العدد والمعدود للمدرسة الابتدائية، يعمل دون اتصال",
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "esbuild src/all.js --bundle --format=iife --global-name=Adad --outfile=dist/adad.js --log-limit=0"
+  }
+}
