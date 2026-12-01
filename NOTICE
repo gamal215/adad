@@ -13,3 +13,10 @@ invariable tens (20-90), and the counted noun's case and number by rule
 
 The noun bank in src/ was written by the author from standard Arabic school
 vocabulary. No text is reproduced from any published source.
+
+هذه الأداة من تطوير جمال أيمن. بنك الجمل من أداة «أعرب» للمؤلف نفسه.
+
+الخطوط المجمّعة في fonts/ ليست جزءًا من الرخصة Apache-2.0 للشيفرة، بل تحت SIL Open Font License 1.1:
+- Amiri و Amiri Quran: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)
+- Noto Naskh Arabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+نسخ woff2 من حزم @fontsource (إصدار 5.3.0). نص الرخصة في fonts/OFL.txt.
