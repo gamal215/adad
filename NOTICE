@@ -1,0 +1,15 @@
+adad (أعداد)
+Copyright 2026 جمال أيمن (Gamal Ayman)
+
+This product includes software developed by Gamal Ayman.
+
+The Arabic number-agreement rules implemented here follow classical Arabic
+grammar as taught in Egyptian and wider Arabic school curricula: gender
+polarity of 3-10 (the number takes the opposite gender marker of the counted
+noun's singular), agreement of 1-2 and 11-12, split agreement of 13-19,
+invariable tens (20-90), and the counted noun's case and number by rule
+(jam' majrur with 3-10, singular mansub with 11-99, singular majrur with
+100 and 1000).
+
+The noun bank in src/ was written by the author from standard Arabic school
+vocabulary. No text is reproduced from any published source.
