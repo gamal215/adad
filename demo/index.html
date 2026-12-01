@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أعداد — مولّد تدريبات العدد والمعدود</title>
+<style>
+  :root { --ink:#23201d; --soft:#6b645c; --line:#e5dfd7; --bg:#fbfaf7; --accent:#2c4f7a; --warn:#8a5a00; --chip:#e8eff4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Times New Roman",serif; line-height:1.9; }
+  main { max-width:1000px; margin:0 auto; padding:40px 24px 80px; }
+  h1 { font-size:2.1rem; margin:0 0 4px; font-weight:700; }
+  .sub { color:var(--soft); margin:0 0 28px; font-size:1.02rem; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:22px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+  label { display:block; font-size:.85rem; color:var(--soft); margin-bottom:6px; }
+  input,select { font:inherit; font-size:1.05rem; padding:8px 10px; border:1px solid var(--line);
+    border-radius:9px; background:#fff; color:var(--ink); min-width:90px; }
+  button { font:inherit; font-size:1.05rem; padding:9px 22px; border-radius:9px; border:1px solid var(--accent);
+    background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button:hover { filter:brightness(1.06); }
+  .fams { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .fam { border:1px solid var(--line); border-radius:9px; padding:5px 12px; cursor:pointer; user-select:none; font-size:1rem; }
+  .fam.on { background:var(--chip); border-color:var(--accent); }
+  .item { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .item .head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .item .q { font-size:1.05rem; }
+  .item .body { font-size:1.5rem; margin:8px 0; }
+  .item .claim { color:var(--warn); font-size:1.2rem; }
+  .item .tag { color:var(--soft); font-size:.82rem; white-space:nowrap; }
+  .choices { display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .ch { background:var(--chip); border-radius:9px; padding:3px 14px; font-size:1.25rem; }
+  .key { border-top:1px dashed var(--line); margin-top:10px; padding-top:8px; }
+  .key .a { color:var(--accent); font-size:1.15rem; font-weight:700; }
+  .key .r { color:var(--warn); font-size:.9rem; line-height:1.6; }
+  .keyrow { margin:3px 0; }
+  .hidden { display:none; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:1.08rem; }
+  .card p { margin:0; color:var(--soft); font-size:.95rem; }
+  .card ul { margin:8px 0 0; padding-inline-start:18px; color:var(--warn); font-size:.88rem; }
+  h2 { font-size:1.3rem; margin:30px 0 12px; }
+  .meta { color:var(--soft); font-size:.9rem; }
+  @media print { .noprint { display:none; } body { background:#fff; } }
+</style>
+<main>
+  <h1>أعداد</h1>
+  <p class="sub">مولّد تدريبات العدد والمعدود بالقواعد: الواحد والاثنان، المخالفة من ٣ إلى ١٠، المطابقة في ١١ و١٢، ١٣–١٩، العقود والمركب، والمائة والألف. اختر الأسر والنوع والمستوى، واحصل على ورقة عمل بمفتاح إجابة، لكل إجابة قاعدتها. يعمل في الصفحة نفسها بلا خادم.</p>
+
+  <div class="panel noprint">
+    <div class="row">
+      <div>
+        <label>نوع التدريب</label>
+        <select id="type">
+          <option value="mixed">مختلط</option>
+          <option value="compose">اكتب العدد مع المعدود</option>
+          <option value="choose">اختر العبارة الصحيحة</option>
+          <option value="judge">صواب أم خطأ</option>
+          <option value="correct">أصلح الخطأ</option>
+          <option value="ma3dud">ما حكم المعدود؟</option>
+        </select>
+      </div>
+      <div>
+        <label>عدد الأسئلة</label>
+        <input id="count" type="number" value="8" min="1" max="30">
+      </div>
+      <div>
+        <label>المستوى</label>
+        <select id="level">
+          <option value="1">١ — أول</option>
+          <option value="2">٢ — أوسط</option>
+          <option value="3" selected>٣ — أعلى</option>
+        </select>
+      </div>
+      <div>
+        <label>البذرة</label>
+        <input id="seed" type="number" value="1" min="0">
+      </div>
+      <button id="go">أنشئ الورقة</button>
+      <button id="keybtn" class="ghost">إظهار المفتاح</button>
+    </div>
+    <label style="margin-top:12px">أسر القواعد</label>
+    <div id="fams" class="fams"></div>
+  </div>
+
+  <div id="out"></div>
+
+  <h2>كتيّب القواعد</h2>
+  <div id="cards" class="grid"></div>
+
+  <p class="meta">يعمل دون اتصال بعد فتح الصفحة. المعاملات: <span dir="ltr">?type=&count=&level=&seed=&rules=&key=1&auto=1</span></p>
+</main>
+<script src="../dist/adad.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const TYPE_NAME = { compose:'اكتب العدد مع المعدود', choose:'اختر الصحيحة', judge:'صواب أم خطأ', correct:'أصلح الخطأ', ma3dud:'حكم المعدود' };
+const state = { fams: new Set(Adad.RULES.map((r) => r.id)), showKey: false, result: null };
+
+for (const r of Adad.RULES) {
+  const el = document.createElement('span');
+  el.className = 'fam on'; el.textContent = r.name; el.dataset.id = r.id;
+  el.onclick = () => { el.classList.toggle('on');
+    el.classList.contains('on') ? state.fams.add(r.id) : state.fams.delete(r.id); };
+  $('fams').appendChild(el);
+}
+for (const r of Adad.RULES) {
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.innerHTML = `<h3>${r.name}</h3><p>${r.card}</p>` +
+    (r.examples?.length ? `<ul>${r.examples.map((e) => `<li>${e}</li>`).join('')}</ul>` : '');
+  $('cards').appendChild(c);
+}
+
+function renderItem(it, n) {
+  const d = document.createElement('div');
+  d.className = 'item';
+  let inner = `<div class="head"><span class="q">${n}. ${it.prompt}</span><span class="tag">${it.famName} · مستوى ${it.level}</span></div>`;
+  inner += `<div class="body">${it.text}</div>`;
+  if (it.claim) inner += `<div class="claim">الادعاء: ${it.claim}</div>`;
+  if (it.choices) inner += `<div class="choices">${it.choices.map((c) => `<span class="ch">${c}</span>`).join('')}</div>`;
+  if (it.type === 'judge') inner += `<div class="choices"><span class="ch">صواب</span><span class="ch">خطأ</span></div>`;
+  if (state.showKey) {
+    inner += `<div class="key">`;
+    const ans = it.type === 'choose' || it.type === 'ma3dud' ? it.choices[it.answer] : it.answer;
+    inner += `<div class="a">الإجابة: ${ans}</div><div class="r">${it.reason}</div>`;
+    inner += `</div>`;
+  }
+  d.innerHTML = inner;
+  return d;
+}
+
+function build() {
+  const rules = [...state.fams];
+  const type = $('type').value, count = +$('count').value, level = +$('level').value, seed = +$('seed').value;
+  state.result = Adad.generate({ rules, type, count, level, seed });
+  render();
+}
+function render() {
+  $('out').innerHTML = '';
+  if (!state.result) return;
+  state.result.items.forEach((it, i) => $('out').appendChild(renderItem(it, i + 1)));
+  $('keybtn').textContent = state.showKey ? 'إخفاء المفتاح' : 'إظهار المفتاح';
+}
+$('go').onclick = build;
+$('keybtn').onclick = () => { state.showKey = !state.showKey; render(); };
+
+// معاملات الرابط
+const q = new URLSearchParams(location.search);
+if (q.get('type')) $('type').value = q.get('type');
+if (q.get('count')) $('count').value = q.get('count');
+if (q.get('level')) $('level').value = q.get('level');
+if (q.get('seed')) $('seed').value = q.get('seed');
+if (q.get('rules')) {
+  state.fams = new Set(q.get('rules').split(','));
+  document.querySelectorAll('.fam').forEach((el) => el.classList.toggle('on', state.fams.has(el.dataset.id)));
+}
+if (q.get('key') === '1') state.showKey = true;
+if (q.get('auto') === '1') build();
+      </script>
