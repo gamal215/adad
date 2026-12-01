@@ -1,6 +1,6 @@
 {
   "name": "adad",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "أعداد — مولّد تدريبات العدد والمعدود للمدرسة الابتدائية، يعمل دون اتصال",
   "type": "module",
   "license": "Apache-2.0",
